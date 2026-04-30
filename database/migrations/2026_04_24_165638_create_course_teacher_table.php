@@ -13,8 +13,23 @@ return new class extends Migration
     {
         Schema::create('course_teacher', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('course_id')->constrained();
-            $table->foreignId('teacher_id')->constrained();
+
+            //laves foraneas
+             $table->unsignedBigInteger('course_id')->nullable()->unique();
+
+            $table->foreign('course_id')
+                ->references('id')
+                ->on('courses')
+                ->onDelete('set null')
+                ->onUpdate('set null');
+
+                 $table->unsignedBigInteger('teacher_id')->nullable()->unique();
+
+            $table->foreign('teacher_id')
+                ->references('id')
+                ->on('teachers')
+                ->onDelete('set null')
+                ->onUpdate('set null');
             $table->timestamps();
         });
     }

@@ -12,20 +12,34 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('apprentices', function (Blueprint $table) {
-            $table->id();
+           $table->id();
             $table->string('name');
             $table->string('email');
-            $table->string('cell_number');
-            $table->foreignId('course_id')->constrained();   
-            $table->foreignId('computer_id')->constrained(); 
+            $table->integer('cell_number');
+
+             $table->unsignedBigInteger('course_id')->nullable()->unique();
+
+            $table->foreign('course_id')
+                ->references('id')
+                ->on('courses')
+                ->onDelete('set null')
+                ->onUpdate('set null');
+
+            $table->unsignedBigInteger('computer_id')->nullable()->unique();
+
+            $table->foreign('computer_id')
+                ->references('id')
+                ->on('computers')
+                ->onDelete('set null')
+                ->onUpdate('set null');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+
+    
+     public function down(): void
+        
     {
         Schema::dropIfExists('apprentices');
     }

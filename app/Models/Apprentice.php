@@ -6,12 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Apprentice extends Model
-{
-   protected $fillable = ['name', 'email', 'cell_number', 'course_id', 'computer_id'];
+    {
+        use HasFactory;
 
-public function course() {
-    return $this->belongsTo(Course::class);
-}
-
+        public function Computer(){
+        return $this->belongsToMany('App/Models/Computer');
+    }
+        public function Course (){
+            return $this->belongsTo('App/Models/Course');
+        }
 
 }

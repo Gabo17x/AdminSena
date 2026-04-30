@@ -12,11 +12,28 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('courses', function (Blueprint $table) {
-            $table->id();
-            $table->string('course_number'); // Número de ficha
-            $table->string('day'); // Jornada
-            $table->foreignId('area_id')->constrained();
-            $table->foreignId('training_center_id')->constrained();
+             $table->id();
+            $table->integer('course_number');
+            $table->date('day');
+
+            //llaves foraneas
+            $table->unsignedBigInteger('area_id')->nullable()->unique();
+
+            $table->foreign('area_id')
+                ->references('id')
+                ->on('areas')
+                ->onDelete('set null')
+                ->onUpdate('set null');
+
+            $table->unsignedBigInteger('training_center_id')->nullable()->unique();
+
+            $table->foreign('training_center_id')
+                ->references('id')
+                ->on('training_centers')
+                ->onDelete('set null')
+                ->onUpdate('set null');
+
+
             $table->timestamps();
             
         });
